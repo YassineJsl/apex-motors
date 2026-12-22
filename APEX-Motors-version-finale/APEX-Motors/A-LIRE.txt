@@ -1,0 +1,25 @@
+APEX MOTORS — VERSION COMPLÈTE
+===============================
+
+1. Clic droit sur le ZIP > Extraire tout.
+2. Ouvre le dossier APEX-Motors entier dans Visual Studio Code.
+3. Lance index.html avec Live Server (Go Live).
+   Tu peux aussi ouvrir index.html dans ton navigateur.
+4. Si nécessaire, actualise avec Ctrl + Maj + R.
+
+Garde index.html, style.css, app.js, photos-secours.js et le
+dossier assets ensemble. Le dossier assets contient 22 JPG locaux.
+Aucune photo générée par IA, aucun service externe nécessaire au
+chargement des photographies. Le fichier photos-secours.js n'est
+chargé qu'en cas de photo manquante.
+
+Catalogue fictif de 17 véhicules : sportives, berlines, SUV et
+électriques. Pagination : 3 sur ordinateur, 2 sur tablette et 1
+sur téléphone. Les filtres reviennent à la première page.
+Photos harmonisées (16:9), sans zoom sur les images au survol,
+et nouvelles photos de 11 voitures, moins marquées par les reflets.
+Les fiches détaillées présentent la photo à ses proportions.
+Les crédits et licences sont accessibles dans le pied de page.
+
+L'estimation, les prix et les formulaires sont des démonstrations
+locales. Aucune donnée ni demande n'est envoyée à une entreprise.
