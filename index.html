@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="APEX Motors — Découvrez une collection automobile d'exception. Projet de démonstration."
+        />
+        <title>APEX Motors — Collection automobile</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <header class="header" id="accueil">
+            <a class="brand" href="#accueil" aria-label="APEX Motors accueil"
+                ><span class="logo-mark">A</span
+                ><span class="wordmark">APEX<span>MOTORS</span></span></a
+            >
+            <button
+                class="menu-toggle"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+            >
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="#collection">Collection</a
+                ><a href="#estimation">Estimation</a
+                ><a href="#recherche">Recherche personnalisée</a
+                ><a href="#equipe">Notre équipe</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <button
+                    class="icon-button favorite-toggle"
+                    aria-label="Voir mes favoris"
+                    title="Mes favoris"
+                >
+                    ♡ <span id="favorite-count">0</span></button
+                ><a class="button small dark contact-link" href="#contact"
+                    >Nous contacter</a
+                >
+            </div>
+        </header>
+        <main>
+            <section class="hero">
+                <div class="hero-image"></div>
+                <div class="hero-shade"></div>
+                <div class="hero-content">
+                    <div class="eyebrow light">
+                        <i></i> CONCESSION AUTOMOBILE D'EXCEPTION
+                    </div>
+                    <h1>
+                        La passion.<br />L'exigence.<br /><em>L'excellence.</em>
+                    </h1>
+                    <p>
+                        Découvrez notre sélection de véhicules sportifs et
+                        premium, pensée pour les passionnés d'automobile.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button gold" href="#collection"
+                            >Découvrir la collection</a
+                        ><a
+                            class="button outline light-button"
+                            href="#recherche"
+                            >Trouver mon véhicule</a
+                        >
+                    </div>
+                </div>
+                <div class="hero-bottom">
+                    <span
+                        >SPORT &nbsp; / &nbsp; PRESTIGE &nbsp; / &nbsp; GRAND
+                        TOURISME</span
+                    ><span class="hero-photo-caption"
+                        >Photographie d'illustration</span
+                    >
+                </div>
+            </section>
+            <div class="brand-strip" aria-label="Marques représentées">
+                <span>PORSCHE</span
+                ><span>AUDI<span class="brand-sub"> SPORT</span></span
+                ><span>Mercedes-Benz</span><span>BMW M</span><span>FERRARI</span
+                ><span>LAMBORGHINI</span>
+            </div>
+            <section class="section collection" id="collection">
+                <div class="section-title">
+                    <div>
+                        <div class="eyebrow"><i></i> NOTRE COLLECTION</div>
+                        <h2>Des voitures.<br /><em>Des émotions.</em></h2>
+                    </div>
+                    <p>
+                        Une sélection de modèles iconiques. Explorez les
+                        caractéristiques de chaque véhicule et trouvez celui qui
+                        vous correspond.
+                    </p>
+                </div>
+                <div class="filter-panel">
+                    <div class="tabs" aria-label="Catégories de véhicules">
+                        <button class="tab active" data-category="Tous">
+                            Tous les véhicules</button
+                        ><button class="tab" data-category="Sportive">
+                            Sportives</button
+                        ><button class="tab" data-category="Berline">
+                            Berlines & breaks</button
+                        ><button class="tab" data-category="SUV">SUV</button
+                        ><button class="tab" data-category="Électrique">
+                            Électriques
+                        </button>
+                    </div>
+                    <div class="filter-row">
+                        <label class="search-field"
+                            ><span class="search-icon">⌕</span
+                            ><input
+                                id="query"
+                                type="search"
+                                placeholder="Rechercher un modèle, une marque…"
+                                aria-label="Rechercher un véhicule" /></label
+                        ><label class="select-wrap"
+                            ><span>Marque</span
+                            ><select id="brand-filter">
+                                <option value="">Toutes les marques</option>
+                            </select></label
+                        ><label class="select-wrap"
+                            ><span>Budget</span
+                            ><select id="price-filter">
+                                <option value="">Tous les budgets</option>
+                                <option value="80000">Jusqu'à 80 000 €</option>
+                                <option value="120000">
+                                    Jusqu'à 120 000 €
+                                </option>
+                                <option value="180000">
+                                    Jusqu'à 180 000 €
+                                </option>
+                                <option value="250000">
+                                    Jusqu'à 250 000 €
+                                </option>
+                            </select></label
+                        ><label class="select-wrap"
+                            ><span>Trier par</span
+                            ><select id="sort">
+                                <option value="default">Sélection APEX</option>
+                                <option value="asc">Prix croissant</option>
+                                <option value="desc">Prix décroissant</option>
+                                <option value="recent">Plus récents</option>
+                                <option value="mileage">Kilométrage</option>
+                            </select></label
+                        >
+                    </div>
+                    <div class="results-bar">
+                        <span id="results-count" aria-live="polite"></span
+                        ><button id="reset-filters" class="under-button">
+                            Réinitialiser les filtres
+                        </button>
+                    </div>
+                </div>
+                <div class="vehicle-grid" id="vehicles" tabindex="-1" aria-label="Résultats du catalogue"></div>
+                <nav class="catalogue-pagination" id="catalogue-pagination" aria-label="Pages du catalogue" hidden>
+                    <button class="page-button" id="catalogue-prev" type="button" aria-controls="vehicles" aria-label="Page précédente">
+                        Précédent
+                    </button>
+                    <span class="page-indicator" id="catalogue-page" aria-live="polite"></span>
+                    <button class="page-button" id="catalogue-next" type="button" aria-controls="vehicles" aria-label="Page suivante">
+                        Suivant
+                    </button>
+                </nav>
+                <p class="demo-note">
+                    Catalogue de démonstration : véhicules, prix, disponibilités
+                    et kilométrages illustratifs.
+                </p>
+            </section>
+            <section class="service-section" id="estimation">
+                <div class="service-image">
+                    <img
+                        src="assets/hero.jpg"
+                        alt="Voiture sportive photographiée de trois quarts"
+                        loading="lazy"
+                    />
+                    <div class="service-overlay">
+                        <div class="eyebrow light">
+                            <i></i> REPRISE AUTOMOBILE
+                        </div>
+                        <h2>
+                            Donnez une nouvelle<br />route à votre véhicule.
+                        </h2>
+                        <p>Une simulation rapide, directement en ligne.</p>
+                    </div>
+                </div>
+                <div class="form-area">
+                    <div class="eyebrow"><i></i> ESTIMEZ VOTRE VÉHICULE</div>
+                    <h2>Combien vaut<br />votre voiture ?</h2>
+                    <p>
+                        Renseignez les informations principales de votre
+                        véhicule pour obtenir une fourchette indicative.
+                    </p>
+                    <form id="valuation-form" class="form">
+                        <div class="form-grid">
+                            <label
+                                >Marque<select
+                                    name="brand"
+                                    id="valuation-brand"
+                                    required
+                                >
+                                    <option value="">Sélectionner</option>
+                                    <option>Porsche</option>
+                                    <option>Audi</option>
+                                    <option>Mercedes-Benz</option>
+                                    <option>BMW</option>
+                                    <option>Lamborghini</option>
+                                    <option>Ferrari</option>
+                                    <option>Land Rover</option>
+                                    <option>Autre</option>
+                                </select></label
+                            >
+                            <label
+                                >Modèle<input
+                                    name="model"
+                                    placeholder="Ex. RS6 Avant"
+                                    required
+                                    maxlength="80"
+                            /></label>
+                            <label
+                                >Année<input
+                                    name="year"
+                                    type="number"
+                                    placeholder="2022"
+                                    min="1990"
+                                    max="2026"
+                                    required
+                            /></label>
+                            <label
+                                >Kilométrage (km)<input
+                                    name="km"
+                                    type="number"
+                                    placeholder="35 000"
+                                    min="0"
+                                    max="500000"
+                                    required
+                            /></label>
+                            <label
+                                >Carburant<select name="fuel" required>
+                                    <option value="">Sélectionner</option>
+                                    <option>Essence</option>
+                                    <option>Diesel</option>
+                                    <option>Hybride</option>
+                                    <option>Électrique</option>
+                                </select></label
+                            >
+                            <label
+                                >État du véhicule<select
+                                    name="condition"
+                                    required
+                                >
+                                    <option value="">Sélectionner</option>
+                                    <option value="excellent">Excellent</option>
+                                    <option value="bon">Bon</option>
+                                    <option value="moyen">Moyen</option>
+                                    <option value="reparations">
+                                        À réparer
+                                    </option>
+                                </select></label
+                            >
+                            <label
+                                >Boîte de vitesses<select name="gear" required>
+                                    <option value="">Sélectionner</option>
+                                    <option>Automatique</option>
+                                    <option>Manuelle</option>
+                                </select></label
+                            >
+                            <label
+                                >Prix d'achat neuf (€)<input
+                                    name="original"
+                                    type="number"
+                                    placeholder="Ex. 95 000"
+                                    min="1000"
+                                    max="1000000"
+                                    required
+                            /></label>
+                        </div>
+                        <button type="submit" class="button dark full">
+                            Calculer mon estimation
+                        </button>
+                        <p class="demo-note">
+                            Simulation basée sur un modèle de décote simplifié,
+                            sans cote officielle ni engagement commercial.
+                        </p>
+                        <div
+                            class="form-result"
+                            id="valuation-result"
+                            hidden
+                            aria-live="polite"
+                        ></div>
+                    </form>
+                </div>
+            </section>
+            <section class="section finder" id="recherche">
+                <div class="section-title">
+                    <div>
+                        <div class="eyebrow">
+                            <i></i> RECHERCHE PERSONNALISÉE
+                        </div>
+                        <h2>
+                            Votre prochain véhicule.<br /><em
+                                >À votre image.</em
+                            >
+                        </h2>
+                    </div>
+                    <p>
+                        Sportif, polyvalent ou confortable ? Indiquez-nous vos
+                        préférences et découvrez les modèles compatibles de
+                        notre collection.
+                    </p>
+                </div>
+                <form class="finder-form" id="finder-form">
+                    <div class="finder-options">
+                        <label
+                            >Budget maximum<select name="budget" required>
+                                <option value="">Votre budget</option>
+                                <option value="80000">80 000 €</option>
+                                <option value="120000">120 000 €</option>
+                                <option value="180000">180 000 €</option>
+                                <option value="250000">250 000 €</option>
+                                <option value="999999">Pas de limite</option>
+                            </select></label
+                        ><label
+                            >Votre usage<select name="use" required>
+                                <option value="">Sélectionner</option>
+                                <option value="sport">Sport et passion</option>
+                                <option value="daily">Usage quotidien</option>
+                                <option value="comfort">
+                                    Confort et voyages
+                                </option>
+                                <option value="family">
+                                    Famille et polyvalence
+                                </option>
+                            </select></label
+                        ><label
+                            >Type de motorisation<select name="fuel">
+                                <option value="">Indifférent</option>
+                                <option>Essence</option>
+                                <option>Hybride</option>
+                                <option>Électrique</option>
+                            </select></label
+                        ><label
+                            >Carrosserie souhaitée<select name="type">
+                                <option value="">Indifférent</option>
+                                <option>Sportive</option>
+                                <option>Berline</option>
+                                <option>SUV</option>
+                                <option>Électrique</option>
+                            </select></label
+                        >
+                    </div>
+                    <button class="button gold" type="submit">
+                        Voir ma sélection
+                    </button>
+                </form>
+                <div
+                    id="finder-result"
+                    class="finder-result"
+                    aria-live="polite"
+                    hidden
+                ></div>
+            </section>
+            <section class="values">
+                <div class="values-photo">
+                    <img
+                        loading="lazy"
+                        src="assets/showroom.jpg"
+                        alt="Voitures exposées dans un showroom automobile"
+                    />
+                </div>
+                <div class="values-content">
+                    <div class="eyebrow light"><i></i> L'ESPRIT APEX</div>
+                    <h2>Bien plus qu'une<br /><em>automobile.</em></h2>
+                    <p>
+                        APEX Motors est un concept de concession fondé sur la
+                        passion et l'accompagnement personnalisé.
+                    </p>
+                    <div class="value-items">
+                        <article>
+                            <div>
+                                <h3>Sélection exigeante</h3>
+                                <p>
+                                    Des modèles choisis pour leur personnalité,
+                                    leur style et leur technologie.
+                                </p>
+                            </div>
+                        </article>
+                        <article>
+                            <div>
+                                <h3>Transparence</h3>
+                                <p>
+                                    Des fiches détaillées pour comparer les
+                                    caractéristiques en toute simplicité.
+                                </p>
+                            </div>
+                        </article>
+                        <article>
+                            <div>
+                                <h3>Accompagnement sur mesure</h3>
+                                <p>
+                                    Des outils de recherche et d’estimation pour
+                                    préciser votre projet.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section team" id="equipe">
+                <div class="section-title">
+                    <div>
+                        <div class="eyebrow"><i></i> NOTRE ÉQUIPE</div>
+                        <h2>Des passionnés.<br /><em>À votre écoute.</em></h2>
+                    </div>
+                    <p>
+                        Découvrez les profils illustratifs de l'équipe de notre
+                        concession fictive.
+                    </p>
+                </div>
+                <div class="team-grid">
+                    <article>
+                        <img
+                            src="assets/team1.jpg"
+                            alt="Portrait d'illustration d'un professionnel"
+                            loading="lazy"
+                        />
+                        <div>
+                            <h3>Alexandre Morel</h3>
+                            <span>Direction & sélection automobile</span>
+                            <p>
+                                Un regard passionné sur les modèles d'exception
+                                et les tendances du marché.
+                            </p>
+                        </div>
+                    </article>
+                    <article>
+                        <img
+                            src="assets/team2.jpg"
+                            alt="Portrait d'illustration d'une professionnelle"
+                            loading="lazy"
+                        />
+                        <div>
+                            <h3>Camille Laurent</h3>
+                            <span>Conseil & relation client</span>
+                            <p>
+                                Un accompagnement attentif pour comprendre
+                                chaque projet automobile.
+                            </p>
+                        </div>
+                    </article>
+                    <article>
+                        <img
+                            src="assets/team3.jpg"
+                            alt="Portrait d'illustration d'un professionnel"
+                            loading="lazy"
+                        />
+                        <div>
+                            <h3>Thomas Rivière</h3>
+                            <span>Expertise & estimation</span>
+                            <p>
+                                Une approche précise des caractéristiques et de
+                                la valeur des véhicules.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="faq section" id="faq">
+                <div>
+                    <div class="eyebrow"><i></i> QUESTIONS FRÉQUENTES</div>
+                    <h2>Tout savoir<br /><em>sur APEX.</em></h2>
+                </div>
+                <div class="questions">
+                    <details>
+                        <summary>
+                            Les véhicules du catalogue sont-ils réellement
+                            disponibles ?
+                        </summary>
+                        <p>
+                            Non. APEX Motors est un projet de site vitrine pour
+                            un portfolio. Les annonces, prix et données sont
+                            fictifs.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>
+                            Comment fonctionne l'estimation en ligne ?
+                        </summary>
+                        <p>
+                            Une méthode de décote illustrative utilise l'âge, le
+                            kilométrage, l'état et le prix neuf indiqué. Elle ne
+                            remplace pas une expertise ou une cote de marché
+                            professionnelle.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>
+                            Comment fonctionne la recherche personnalisée ?
+                        </summary>
+                        <p>
+                            Elle filtre le catalogue selon votre budget, puis
+                            classe les véhicules d'après vos critères et votre
+                            usage.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>
+                            Puis-je enregistrer des véhicules favoris ?
+                        </summary>
+                        <p>
+                            Oui, utilisez le cœur sur chaque annonce. Les
+                            favoris sont conservés dans le navigateur, sans
+                            compte utilisateur.
+                        </p>
+                    </details>
+                </div>
+            </section>
+            <section class="contact" id="contact">
+                <div>
+                    <div class="eyebrow light"><i></i> PARLONS AUTOMOBILE</div>
+                    <h2>Parlons de votre <em>projet automobile.</em></h2>
+                    <p>
+                        Exprimez votre intérêt ou testez notre formulaire de
+                        contact.
+                    </p>
+                    <p class="contact-note">
+                        Démonstration — aucun message n'est envoyé.
+                    </p>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <label
+                        >Nom<input
+                            name="name"
+                            placeholder="Votre nom"
+                            required /></label
+                    ><label
+                        >Adresse e-mail<input
+                            name="email"
+                            placeholder="vous@exemple.fr"
+                            type="email"
+                            required /></label
+                    ><label class="wide"
+                        >Votre message<textarea
+                            name="message"
+                            rows="3"
+                            placeholder="Votre projet automobile…"
+                            required
+                        ></textarea></label
+                    ><button class="button gold wide" type="submit">
+                        Prévisualiser ma demande
+                    </button>
+                    <div
+                        class="wide form-result"
+                        id="contact-result"
+                        hidden
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </section>
+        </main>
+        <footer>
+            <div class="footer-top">
+                <a class="brand footer-brand" href="#accueil"
+                    ><span class="logo-mark">A</span
+                    ><span class="wordmark">APEX<span>MOTORS</span></span></a
+                >
+                <p>
+                    Concept automobile premium.<br />Projet de démonstration
+                    pour portfolio.
+                </p>
+                <div>
+                    <a href="#collection">Collection</a
+                    ><a href="#estimation">Estimation</a
+                    ><a href="#recherche">Recherche</a
+                    ><a href="#equipe">Équipe</a>
+                </div>
+                <div>
+                    <a href="#faq">FAQ</a><a href="#contact">Contact</a
+                    ><button class="under-button" id="credits">
+                        Crédits photos
+                    </button>
+                </div>
+            </div>
+            <div class="footer-coordinates">
+
+    <div>
+        <h3>Nous contacter</h3>
+
+        <p>Téléphone : 04 XX XX XX XX</p>
+
+        <p>contact@apex-motors.example</p>
+    </div>
+
+    <div>
+        <h3>Notre showroom</h3>
+
+        <p>Lyon, France</p>
+        <p>Auvergne-Rhône-Alpes</p>
+
+        <a
+            href="https://www.google.com/maps/search/?api=1&query=Lyon%2C%20France"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Voir sur Google Maps ↗
+        </a>
+    </div>
+
+    <div>
+        <h3>Nos horaires</h3>
+
+        <p>Lundi – Samedi</p>
+        <p>09h00 – 19h00</p>
+        <p>Dimanche : fermé</p>
+    </div>
+
+    <p class="coordinates-note">
+        Coordonnées et horaires illustratifs — concession fictive.
+    </p>
+
+</div>
+            <div class="footer-bottom">
+                <span>© 2026 APEX Motors — concept fictif.</span
+                ><span>Aucune transaction ni réservation réelle.</span>
+            </div>
+        </footer>
+        <dialog id="vehicle-dialog" aria-label="Fiche véhicule">
+            <div id="vehicle-detail"></div>
+            <button
+                class="dialog-close"
+                data-close="vehicle-dialog"
+                aria-label="Fermer"
+            >
+                ×
+            </button>
+        </dialog>
+        <dialog id="favorites-dialog" aria-labelledby="fav-title">
+            <div class="dialog-pad">
+                <h2 id="fav-title">Mes favoris</h2>
+                <div id="favorites-list"></div>
+            </div>
+            <button
+                class="dialog-close"
+                data-close="favorites-dialog"
+                aria-label="Fermer"
+            >
+                ×
+            </button>
+        </dialog>
+        <dialog id="credits-dialog" aria-label="Crédits photographiques">
+            <div class="dialog-pad">
+                <h2>Crédits photographiques</h2>
+                <p>
+                    Photos réelles d'illustration. Les personnes représentées ne
+                    font pas partie d'une concession réelle.
+                </p>
+                <div id="credits-list"></div>
+            </div>
+            <button
+                class="dialog-close"
+                data-close="credits-dialog"
+                aria-label="Fermer"
+            >
+                ×
+            </button>
+        </dialog>
+    </body>
+</html>
